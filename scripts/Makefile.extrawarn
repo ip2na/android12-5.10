@@ -100,3 +100,6 @@ KBUILD_CFLAGS += $(call cc-option, -Wpacked-bitfield-compat)
 KBUILD_CPPFLAGS += -DKBUILD_EXTRA_WARN3
 
 endif
+
+# Benign jiffies reads trip this on newer Clang
+KBUILD_CFLAGS += $(call cc-disable-warning, unsequenced-volatile)
